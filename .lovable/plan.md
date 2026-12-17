@@ -1,7 +1,7 @@
 # Kirubakaran M. — Premium Android Developer Portfolio
 
 ## Goal
-Build a polished, minimal personal portfolio for Kirubakaran M., using the resume as the source of truth for career, education, project, contact, and achievement details. The visual experience will be completed first; resume-dependent copy and the downloadable PDF will be added when the resume is supplied. No unsupported claims, project URLs, client names, testimonials, metrics, or achievements will be invented.
+Build a polished, minimal personal portfolio for Kirubakaran M., using the uploaded resume as the source of truth for career, education, project, contact, and achievement details. The resume PDF is available for the download action. No unsupported claims, project URLs, client names, testimonials, metrics, or achievements will be invented.
 
 ## Page and content
 Create one responsive page at `/`, replacing the starter placeholder after approval. Keep the requested sections and the hierarchy below:
@@ -45,9 +45,9 @@ src/styles.css
 Keep reusable UI to navigation, section headings, project/experience presentation, and contact actions. Store resume-derived content and supplied links in `portfolio-data.ts`; do not fill unknown content with fictional examples.
 
 ## Resume, contact, and search metadata
-- **Resume download:** add the user's existing resume PDF as a downloadable asset at a stable path when supplied. Until then, omit the download action rather than link to a placeholder.
+- **Resume download:** add the uploaded resume PDF as a downloadable asset at a stable path; verify the link downloads that exact file.
 - **Contact:** show a direct email link only. Do not add a form, backend, database, or Lovable Cloud.
 - **SEO:** set route-specific title, description, Open Graph title/description/type, and Twitter card metadata. Add social image tags only if the page uses a genuine absolute image URL.
 
 ## Technical implementation notes
-The project currently uses TanStack Start with Vite, Tailwind CSS v4, existing shadcn/ui components, Lucide, and Nitro's Cloudflare Worker target; Framer Motion is not installed yet. Preserve this foundation and router. Keep GitHub integration ready, but do not change the deployment runtime or adapter without discussing it first. Build the visual experience before resume-dependent content, then verify mobile/desktop rendering, metadata, accessible motion, and the real PDF download when available. Run the existing relevant routing tests before completion.
+The project currently uses TanStack Start with Vite, Tailwind CSS v4, existing shadcn/ui components, Lucide, and Nitro's Cloudflare Worker target; Framer Motion is not installed yet. Preserve this foundation and router. Keep GitHub integration ready, but do not change the deployment runtime or adapter without discussing it first. Build the complete visual experience from the verified resume, then review and refine each section with the user before deployment. Verify mobile/desktop rendering, metadata, accessible motion, and the real PDF download. Run the existing relevant routing tests before completion.
