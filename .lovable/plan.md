@@ -1,32 +1,28 @@
-# Kirubakaran M. — Premium Developer Portfolio Plan
+# Kirubakaran M. — Premium Android Developer Portfolio
 
 ## Goal
-Create a polished, minimal personal portfolio for Kirubakaran M. that presents his Android specialization, mobile application work, React Native/iOS releases, and Generative AI experience. The resume will be the sole source of truth for dates, employers, project details, education, achievements, links, and contact information; no missing facts will be invented.
+Build a polished, minimal personal portfolio for Kirubakaran M., using the resume as the source of truth for career, education, project, contact, and achievement details. The visual experience will be completed first; resume-dependent copy and the downloadable PDF will be added when the resume is supplied. No unsupported claims, project URLs, client names, testimonials, metrics, or achievements will be invented.
 
 ## Page and content
-Build one responsive portfolio page at `/`, replacing the starter placeholder after approval. Keep the requested content order and provide clear section navigation:
+Create one responsive page at `/`, replacing the starter placeholder after approval. Keep the requested sections and the hierarchy below:
 
-1. **Hero and introduction** — name, role, concise positioning, and primary contact/resume actions.
-2. **About me** — resume-grounded professional summary.
-3. **Technical skills** — grouped mobile, language, platform, and AI skills as supported by the resume.
-4. **Professional experience** — employers, titles, dates, and measurable outcomes from the resume.
-5. **Featured projects** — selected projects with concise context, contribution, technologies, and links where supplied.
-6. **Generative AI experience** — highlight the stated one year of professional experience, with specific tools and work only when confirmed by the resume.
-7. **Education** — resume-provided qualifications.
-8. **Contact** — verified email and professional links, plus the proposed form approach below.
-9. **Footer** — compact identity, links, and copyright.
+1. **Hero and introduction** — lead with “Android Developer” and Kotlin/Java specialization; React Native, iOS releases, and Generative AI remain supporting experience.
+2. **About me** — use only a resume-grounded summary.
+3. **Technical skills** — group skills supported by the resume, with Android strongest.
+4. **Professional experience** — include only verified titles, organizations, dates, and outcomes.
+5. **Featured projects** — present RemoteCom Scout as the strongest project. Visually emphasize the confirmed app-size reduction (28 MB to 10 MB) and approximately 10% battery-efficiency improvement, alongside background services, SMS/MMS/RCS handling, Room DB, and API synchronization. Do not invent project links or client identity.
+6. **Generative AI experience** — keep the stated one year of professional experience secondary to Android; use specific tools or work only if the resume confirms them.
+7. **Education** — resume-provided details only.
+8. **Contact** — direct email link only, using the verified address when available.
+9. **Footer** — compact identity and verified links only.
 
-## Visual direction
-Use a premium engineering-editorial style rather than a dashboard or stock portfolio template: charcoal/graphite surfaces, restrained electric-blue accents, crisp high-contrast type, generous whitespace, subtle rules and grid alignment, and small monospaced metadata. Keep the name and mobile-development identity prominent in the first viewport. Use provided project visuals only when available; otherwise make the work readable through strong typography and restrained project layouts rather than generic stock imagery. Define light/dark semantic color tokens in `src/styles.css` using the existing OKLCH token system, with the requested dark appearance as the default. Use a distinctive sans-serif for display/body and a monospaced companion for technical labels; load any hosted fonts through the document head, not CSS remote imports.
+## Visual direction and behavior
+Use a premium engineering-editorial style: dark graphite surfaces, restrained electric-blue accents, crisp type, generous spacing, subtle rules and grid alignment, and small monospaced metadata. Keep the name and Android specialization prominent in the first viewport. Use project visuals only if supplied; otherwise present verified project details with strong typography rather than generic stock imagery. Define semantic OKLCH tokens in `src/styles.css` and keep the dark graphite theme as the default. Use a distinctive sans-serif with a monospaced companion.
 
-## Responsive behavior
-Use mobile-first layouts, with practical layout shifts around 640px, 768px, and 1024px. Keep navigation compact on narrow screens, stack section content without horizontal overflow, allow project details and skill groups to wrap, and expand to a spacious editorial grid on larger screens. Preserve readable text and comfortable touch targets at every width.
-
-## Motion and interaction
-Use Framer Motion for a small number of purposeful reveals and hover/focus transitions, with reduced-motion preferences honored. Avoid continuous decorative motion and keep content visible if animation is unavailable. Use Lucide icons only where they clarify an action; use the existing shadcn/ui components for interactive controls where appropriate.
+Use minimal, performance-friendly Framer Motion transitions only where they improve hierarchy, honor reduced-motion preferences, and keep content visible without animation. Use Lucide icons only for clear actions and the existing shadcn/ui components where appropriate. Design mobile-first and verify layouts around 640px, 768px, and 1024px; keep navigation compact, avoid horizontal overflow, and preserve comfortable touch targets.
 
 ## Reusable structure
-Keep the page content in focused portfolio sections and share a small set of primitives:
+Keep `/` as the page entry and separate presentation into focused section modules, backed by a small content module:
 
 ```text
 src/routes/index.tsx
@@ -46,18 +42,12 @@ src/lib/portfolio-data.ts
 src/styles.css
 ```
 
-`portfolio-data.ts` will hold resume-derived content and supplied links so section components stay presentation-focused. Reusable UI will be limited to navigation, section headings, project/experience presentation, and contact actions; avoid nesting decorative cards or turning the page into a dashboard.
+Keep reusable UI to navigation, section headings, project/experience presentation, and contact actions. Store resume-derived content and supplied links in `portfolio-data.ts`; do not fill unknown content with fictional examples.
 
-## Resume and contact
-- **Resume download:** add the supplied resume as a downloadable PDF at a stable public path and connect the hero/contact actions to it. Do not show a download action until the file is provided.
-- **Contact form:** recommended approach is a small validated form that sends through a server-side email provider, with a visible direct-email fallback. This requires a sender identity and provider secret; do not store submissions in a database by default. If delivery credentials are not ready, use the direct email link rather than a form that falsely claims to send.
-
-## SEO and deployment readiness
-Set route-specific title, description, Open Graph title/description/type, and Twitter card metadata for the portfolio. Add a social image only if an actual absolute image URL is selected and used. Keep the source GitHub-ready, verify the production build and page behavior, and document the deployment target. The current project is TanStack Start using Vite, Tailwind CSS v4, existing shadcn/ui components, Lucide, and a Nitro Cloudflare Worker target; it is not a plain Vite SPA, and Framer Motion is not currently installed. Preserve that foundation rather than replacing the router. Validate Vercel compatibility against the chosen TanStack Start adapter before claiming Vercel readiness; do not silently change the current deployment runtime.
+## Resume, contact, and search metadata
+- **Resume download:** add the user's existing resume PDF as a downloadable asset at a stable path when supplied. Until then, omit the download action rather than link to a placeholder.
+- **Contact:** show a direct email link only. Do not add a form, backend, database, or Lovable Cloud.
+- **SEO:** set route-specific title, description, Open Graph title/description/type, and Twitter card metadata. Add social image tags only if the page uses a genuine absolute image URL.
 
 ## Technical implementation notes
-- Build only after plan approval and after the resume is supplied.
-- Use the existing `/` route, Tailwind v4 token conventions, and installed shadcn/ui and Lucide packages.
-- Add Framer Motion as a project dependency only if approved with this plan, then verify it works with the existing server-rendered setup.
-- Do not enable a backend merely for visual form markup; enable Lovable Cloud only if the user proceeds with server-side email delivery.
-- Verify the finished page at mobile and desktop widths, check route metadata and resume download behavior, and run the existing relevant routing tests.
+The project currently uses TanStack Start with Vite, Tailwind CSS v4, existing shadcn/ui components, Lucide, and Nitro's Cloudflare Worker target; Framer Motion is not installed yet. Preserve this foundation and router. Keep GitHub integration ready, but do not change the deployment runtime or adapter without discussing it first. Build the visual experience before resume-dependent content, then verify mobile/desktop rendering, metadata, accessible motion, and the real PDF download when available. Run the existing relevant routing tests before completion.
