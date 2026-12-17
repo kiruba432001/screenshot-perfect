@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Build the portfolio at `/` as focused presentational section modules backed by a resume-derived content module, preserving the existing TanStack Start, Vite, Tailwind CSS v4, shadcn/ui, Lucide, and Nitro Cloudflare foundation; this keeps server rendering and deployment behavior stable while making claims easy to audit.
